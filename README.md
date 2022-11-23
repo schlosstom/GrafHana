@@ -116,7 +116,36 @@ An promtail client outside of HANA where logs and trace file can be copied (Graf
 
 
 
-# Loki Dashboad example
+# Loki Dashboad examples
+Below is an example for collecting trace and logfiles from HANA.
+
+
+##Metric Examples
+Please also take a look at the promtail.yaml file to understand all the labels.
+
+
+Shows a Time series graph about started and stopped service selected by Service (indexserver, nameserver, ...)
+
+```
+sum(count_over_time({job="service-available", Action=~"service_started|service_stopped", Service="$service"}[4s])) by (Action)
+```
+
+
+Shows a Time series graph from the nameserver trace file selected by Units:
+
+```
+sum(count_over_time({host="hana01",job="nameserver-unit", Unit=~"$unit"}[10s])) by (Unit)
+```
+
+
+A time series graph for Normal Backup, LogBackup and errors from the file backup.log:
+
+```
+count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |= "LOGBCKUP"[10s])
+count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |= "BACKUP"[10s])
+count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |= "error"[10s])
+```
+
 
 ![Example 1](examples/2022-11-23-1669217040.png)
 
