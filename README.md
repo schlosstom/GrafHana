@@ -120,7 +120,7 @@ An promtail client outside of HANA where logs and trace file can be copied (Graf
 Below is an example for collecting trace and logfiles from HANA.
 
 
-##Metric Examples
+## Metric Examples
 Please also take a look at the promtail.yaml file to understand all the labels.
 
 
@@ -146,6 +146,7 @@ count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |
 count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |= "error"[10s])
 ```
 
+## Dashboard
 
 ![Example 1](examples/2022-11-23-1669217040.png)
 
