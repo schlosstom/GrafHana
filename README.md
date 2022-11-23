@@ -115,3 +115,12 @@ An promtail client outside of HANA where logs and trace file can be copied (Graf
 (the promtail config is the same like above but with hostname **extern** )
 
 
+
+# Loki Dashboad example
+
+![Example 1](examples/2022-11-23-1669217040.png)
+
+
+![Example 2](examples/2022-11-23-1669217208.png)
+
+
