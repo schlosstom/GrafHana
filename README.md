@@ -70,7 +70,6 @@ They have to download and add separately.
   **The system to run all the container needs at least 16 GB RAM and about 50 GB of diskspace.**
 
 	1. Clone the repository  
-	   git clone https://gitlab.suse.de/tschloss/grafhana.git
 
   2. Download and unpack the original HANA sources from SAP.
 
