@@ -109,12 +109,12 @@ They have to download and add separately.
 
 # To stop the whole stack
 
-  Run:
+  Run:  
 	**docker-compose --compatibility down**
 
-  The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping. 
-  Also the config for promtail and loki.
-  All HANA DB canges will get lost.
+  The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
+  Also the config for promtail and loki.  
+  **All HANA DB canges will get lost.**
 
 # Promtail
 The config is currently collecting the following files:
