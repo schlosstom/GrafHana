@@ -79,7 +79,7 @@ They have to download and add separately.
   4. Because we install HANA in batch mode we have to create the config files first.  
      **./hdblcm --dump_configfile_template=templateFile --action install**  
      The file **templateFile** and **templateFile.xml** can be changed to you needs.    
-     An example can be found in the folder example and can be used as well. 
+     An example can be found in the folder example and can be used as well.   
 		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**.
 
   5. Build the HANA docker container:  
