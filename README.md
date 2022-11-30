@@ -94,19 +94,19 @@ They have to download and add separately.
 
 # Usage
 
-  * Grafana Dashboard: 
+  * Grafana Dashboard:  
     **http://localhost:3000**
 
-  * Grafana Prometheus:
+  * Grafana Prometheus:  
     **http://localhost:9090**
 
-  * Exec into HANA:   
+  * Exec into HANA:  
     **docker exec -it hana01 /bin/bash**
-		
-	* Progress of the HANA installation can be checked with:  
+
+  * Progress of the HANA installation can be checked with:  
     **docker logs -f hana01**
 
-	
+
 
 # To stop the whole stack
 
