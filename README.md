@@ -1,6 +1,6 @@
 # GrafHana
 
-GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA DB. 
+GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing **queries** and **metrics** related to a HANA DB. 
 The underlying system should have at least 16G of RAM and about 50 GB disk space. CPU for the HANA docker container is limited 
 to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compose.yaml:limits: cpus: '2.5')
 
@@ -14,14 +14,15 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
   * loki
       * grafana loki
 
-  * promtail-ext
-      * an extra promtail container where you can but external logs and traces 
-
   * prometheus
       * grafana prometheus
    
   * grafana
       * grafana dashboard
+
+  * promtail-ext
+      * an extra promtail container where you can but external logs and traces 
+
 
 
 
@@ -66,19 +67,22 @@ They have to download and add separately.
 
 # Preparation
 
-  0. The system to run all the container needs at least 16 GB RAM and about 50 GB of diskspace.
+  **The system to run all the container needs at least 16 GB RAM and about 50 GB of diskspace.**
 
-  1. Download and unpack the original HANA sources from SAP.
+	1. Clone the repository: git clone https://gitlab.suse.de/tschloss/grafhana.git
 
-  2. Copy the files to the directory hana (see Directory structure above)  
+  2. Download and unpack the original HANA sources from SAP.
+
+  3. Copy the files to the directory hana (see Directory structure above)  
      In our example we only need **DATA_UNIT/HDB_SERVER_LINUX_X86_64/** (it is about 4G).
 
-  3. Because we install HANA in batch mode we have to create the config files first.  
+  4. Because we install HANA in batch mode we have to create the config files first.  
      **./hdblcm --dump_configfile_template=templateFile --action install**  
-     The file templateFile and templateFile.xml can be changed to you needs.    
-     An example can be found in the folder example. 
+     The file **templateFile** and **templateFile.xml** can be changed to you needs.    
+     An example can be found in the folder example and can be used as well. 
+		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**.
 
-  4. Build the HANA docker container:  
+  5. Build the HANA docker container:  
      **docker build --tag=hana:latest hana/**
 
 
@@ -101,7 +105,16 @@ They have to download and add separately.
 
   * Exec console into HANA:   
     **docker exec -it hana01 /bin/bash**
+		
 
+# To stop the whole stack
+
+  Run:
+	**docker-compose --compatibility down**
+
+  The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping. 
+  Also the config for promtail and loki.
+  All HANA DB canges will get lost.
 
 # Promtail
 The config is currently collecting the following files:
