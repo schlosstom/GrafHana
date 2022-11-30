@@ -91,9 +91,6 @@ They have to download and add separately.
   Run:  
   **docker-compose --compatibility up -d**
 
-  The progress of the HANA installation can be checked with:  
-  **docker logs -f hana01**
-
 
 # Usage
 
@@ -103,9 +100,13 @@ They have to download and add separately.
   * Grafana Prometheus:
     **http://localhost:9090**
 
-  * Exec console into HANA:   
+  * Exec into HANA:   
     **docker exec -it hana01 /bin/bash**
 		
+	* Progress of the HANA installation can be checked with:  
+    **docker logs -f hana01**
+
+	
 
 # To stop the whole stack
 
