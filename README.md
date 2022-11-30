@@ -113,8 +113,8 @@ They have to download and add separately.
 	**docker-compose --compatibility down**
 
   The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
-  Also the config for promtail and loki.  
-  **All HANA DB canges will get lost.**
+  Also the config files prometheus.yml, promtail.yml and loki.yaml.  
+  **All Grafana (and loki, prometheus) data and HANA DB changes will get lost.**
 
 # Promtail
 The config is currently collecting the following files:
