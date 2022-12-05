@@ -140,14 +140,14 @@ state of the hana container. It is then possible to use that copy as a new image
 
 The following steps are needed to get it permanent running with docker-compose:
 
-  1. Run the first time **docker-compose --compatibility up -d** like describe above.  
-	2. Wait until HANA is complete install.  
-	3. Run the command: **docker commit hana hana2** to get a new docker image.  
-	4. Stop the containers with **docker-compose --compatibility down**  
-	5. Change the following lines in docker-compose.yaml:  
-					1. **image: hana:latest** to **image: hana2:latest**  
-					2. **cd /src && cat templateFile.xml | ./hdblcm --action=inst....** to **su - ha0adm HDB start**  
-  6. Run **docker-compose --compatibility up -d**  
+1. Run the first time **docker-compose --compatibility up -d** like describe above.  
+2. Wait until HANA is complete install.  
+3. Run the command: **docker commit hana hana2** to get a new docker image.  
+4. Stop the containers with **docker-compose --compatibility down**  
+5. Change the following lines in docker-compose.yaml:  
+			1. **image: hana:latest** to **image: hana2:latest**  
+			2. **cd /src && cat templateFile.xml | ./hdblcm --action=inst....** to **su - ha0adm HDB start**  
+6. Run **docker-compose --compatibility up -d**  
 				
 **Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
