@@ -51,6 +51,7 @@ services:
       - ./prometheus:/etc/prometheus
 
   hana:
+    build: .
     image: hana:latest
     container_name: hana01
     hostname: hana01
@@ -69,7 +70,8 @@ services:
       - /bin/bash
       - -c
       - |
-        cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml
         promtail-linux-amd64 -config.file=/etc/promtail/promtail.yml &
-        node_exporter
-        
+        node_exporter &
+        cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml
+        sleep infinity
+

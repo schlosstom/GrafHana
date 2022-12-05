@@ -82,14 +82,13 @@ They have to download and add separately.
      An example can be found in the folder example and can be used as well.   
 		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**.
 
-  5. Build the HANA docker container:  
-     **docker build --tag=hana:latest hana/**
-
 
 # Deployment
 
   Run:  
   **docker-compose --compatibility up -d**
+
+  **Note:** Running the first time the image **hana:latest** will be build based on the Docker file.  
 
 
 # Usage
