@@ -26,18 +26,18 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
 
 
 
-# Directory structure
+# Project structure
 
 ```
 
   ├── docker-compose.yaml
+  ├── Dockerfile
   ├── grafana
   │   ├── data
   │   └── etc
   ├── hana
   │   ├── (DATA_UNITS)
   │   │   └── (HDB_SERVER_LINUX_X86_64)
-  │   ├── Dockerfile
   │   ├── promtail
   │   │   └── etc
   │   │       └── promtail.yml
@@ -126,6 +126,35 @@ The config is currently collecting the following files:
 ## Promtail-ext
 An promtail client outside of HANA where logs and trace file can be copied (GrafHana/promtail-ext/logs/).  
 (the promtail config is the same like above but with hostname **extern** )
+
+
+## Known issues
+ 
+ * The grafana container is running as user ID 1000. If this is not the ID you run docker-compose, permissions problems could happened. 
+A workaround could be to change the ID in the docker-compose.yaml accordingly.
+
+
+## Improvements 
+It is possible to run **docker commit hana hana2** after HANA is completely installed. This will create a copy of the current 
+state of the hana container. It is then possible to use that copy as a new image with a completely **installed HANA**. 
+
+The following steps are needed to get is permanet running with docker-compose:
+
+  1. Run the first time **docker-compose --compatibility up -d** like describe above.
+
+	2. Wait until HANA is complete install.
+
+	3. Run the command: **docker commit hana hana2** to get a new docker image.
+
+	4. Stop the containers with **docker-compose --compatibility down**
+
+	5. Change the following lines in docker-compose.yaml:
+					1. **image: hana:latest** to **image: hana2:latest**
+					2. **cd /src && cat templateFile.xml | ./hdblcm --action=inst....** to **su - ha0adm HDB start**
+
+  6. Run **docker-compose --compatibility up -d**
+				
+**Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
 
 
