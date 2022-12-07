@@ -155,8 +155,9 @@ The following steps are needed to get it permanent running with docker-compose:
 
 
 # Loki Dashboad examples
-Below is an example for collecting trace and logfiles from HANA.
-
+The original reason for GrafHana is to easy work on collecting loki queries and metrics for HANA. This capture
+give some example but is not the complete and latest result. It should give more some examples on how to
+use GrafHana. 
 
 ## Metric Examples
 Please also take a look at the **promtail.yaml** file to understand all the labels.
