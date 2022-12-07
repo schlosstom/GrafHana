@@ -9,6 +9,15 @@ clients:
   - url: http://loki:3100/loki/api/v1/push
 
 scrape_configs:
+
+
+# Collecting the HANA service-available trace file.
+# Labels are:
+#   - Action: service_started service_stopped etc.
+#   - Service: indexserver nameserver etc.
+#   - Watchdog: watchdog (usually only used to separate real Actions from watchdog infos)
+#   - job: service-available
+#   - host: hana01 
 - job_name: services
   static_configs:
   - targets:
@@ -29,7 +38,11 @@ scrape_configs:
           Service: 
           Watchdog:
 
-
+# Collecting HANA namserver trace files.
+# Labels are:
+#   - job: nameserver-unit
+#   - Units: FileIO Logger Savepoint etc.
+#   - host: extern
 - job_name: nameserver
   static_configs:
   - targets:
@@ -48,7 +61,11 @@ scrape_configs:
       - labels:
           Unit:
 
-
+# Collecting HANA indexserver trace files.
+# Labels are:
+#   - job: nameserver-unit
+#   - Units: FileIO Logger Savepoint etc.
+#   - host: hana01
 - job_name: indexserver
   static_configs:
   - targets:
@@ -67,7 +84,10 @@ scrape_configs:
       - labels:
           Unit:
 
-
+# Collecting HANA backup log files.
+# Labels: are: 
+#   - job: backup
+#   - host: hana01
 - job_name: backup
   static_configs:
   - targets:

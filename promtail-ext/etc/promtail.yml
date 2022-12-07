@@ -9,6 +9,33 @@ clients:
   - url: http://loki:3100/loki/api/v1/push
 
 scrape_configs:
+
+# Collecting stdout and stderr of each docker container.
+# Labels are:
+#   - container: hana01 grafana loki promtail-ext prometheus
+#   - logstream: stdout stderr
+- job_name: hana01_scrape
+  docker_sd_configs:
+    - host: unix:///var/run/docker.sock
+      refresh_interval: 5s
+      filters:
+        - name: name
+          values: [hana01,grafana,loki,promtail-ext,prometheus]
+  relabel_configs:
+    - source_labels: ['__meta_docker_container_name']
+      regex: '/(.*)'
+      target_label: 'container'
+    - source_labels: ['__meta_docker_container_log_stream']
+      target_label: 'logstream'
+
+
+# Collecting the HANA service-available trace file.
+# Labels are:
+#   - Action: service_started service_stopped etc.
+#   - Service: indexserver nameserver etc.
+#   - Watchdog: watchdog (usually only used to separate real Actions from watchdog infos)
+#   - job: service-available
+#   - host: extern
 - job_name: services
   static_configs:
   - targets:
@@ -17,7 +44,6 @@ scrape_configs:
       job: service-available
       host: extern
       __path__: /var/log/system_availability*.trc
-
   pipeline_stages: 
   - match:
       selector: '{job="service-available"}'
@@ -30,6 +56,11 @@ scrape_configs:
           Watchdog:
 
 
+# Collecting HANA namserver trace files.
+# Labels are:
+#   - job: nameserver-unit
+#   - Units: FileIO Logger Savepoint etc.
+#   - host: extern
 - job_name: nameserver
   static_configs:
   - targets:
@@ -37,8 +68,7 @@ scrape_configs:
     labels:
       job: nameserver-unit
       host: extern
-      __path__: /var/log/nameserver_kdreh0predb1.00000.765.trc
-
+      __path__: /var/log/nameserver*.trc
   pipeline_stages:
   - match:
       selector: '{job="nameserver-unit"}'
@@ -48,7 +78,10 @@ scrape_configs:
       - labels:
           Unit:
 
-
+# Collecting HANA log files.
+# Labels: are: 
+#   - job: logfile
+#   - host: extern
 - job_name: logs
   static_configs:
   - targets:

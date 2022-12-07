@@ -105,33 +105,34 @@ They have to download and add separately.
   * Progress of the HANA installation can be checked with:  
     **docker logs -f hana01**
 
+  * Stop the whole stack  
+    Run:  
+	  **docker-compose --compatibility down**  
+    The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
+    Also the config files prometheus.yml, promtail.yml and loki.yaml.  
+    **All Grafana (and loki, prometheus) data and HANA DB changes will get lost.**
 
 
-# To stop the whole stack
+# Details
 
-  Run:  
-	**docker-compose --compatibility down**
-
-  The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
-  Also the config files prometheus.yml, promtail.yml and loki.yaml.  
-  **All Grafana (and loki, prometheus) data and HANA DB changes will get lost.**
-
-# Promtail
+## Promtail
 The config is currently collecting the following files:
+(Label: **hostname=hana01**)
 
+ *  stdout and stderr of each container.
  *  SAP tracefiles *.trc
  *  SAP logfiles *.log
  *  system_availability*.trc
 
 ## Promtail-ext
-An promtail client outside of HANA where logs and trace file can be copied (GrafHana/promtail-ext/logs/).  
-(the promtail config is the same like above but with hostname **extern** )
+An promtail client outside of HANA where logs and trace file can be copied (grafhana/promtail-ext/logs/).  
+(the promtail config is nearly the same like above but with the Lable **hostname=extern** )
 
 
 ## Known issues
  
  * The grafana container is running as user ID 1000. If this is not the ID you run docker-compose, permissions problems could happened. 
-A workaround could be to change the ID in the docker-compose.yaml accordingly.
+To avoid that, it is recommended to change the ID in the file **.env** to the local user.
 
 
 ## Improvements 
