@@ -169,6 +169,7 @@ There is also no dashboard available but is is possible to use the Explore funct
 
  * system_availability_*.trc
  * nameserver*.trc
+ * messages.txt (from supportconfig)
 
 
 
