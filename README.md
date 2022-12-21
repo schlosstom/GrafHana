@@ -154,7 +154,7 @@ Because Loki is original not created to capture older logs, you mind run into so
 There is also no dashboard available but is is possible to use the Explore function of Grafana. 
 **GrafHANA-ext** might become an extra Git project in the future.
 
-## Current supported trace files:
+## Currently supported trace files:
 
  * system_availability_*.trc
  * nameserver*.trc
