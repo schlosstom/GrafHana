@@ -27,6 +27,7 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
 ```
 
   ├── docker-compose.yaml
+  ├── docker-compose.ext-logs.yaml
   ├── Dockerfile
   ├── grafana
   │   ├── data
@@ -43,6 +44,16 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
   │       └── loki.yaml
   ├── prometheus
   │       └── prometheus.yml
+  ├── ext-logs
+  │   ├── Dockerfile
+  │   ├── etc
+  │   │   ├── grafana
+  │   │   │   └── grafana.ini
+  │   │   ├── loki
+  │   │   │   └── loki.yaml
+  │   │   └── promtail
+  │   │       └── promtail.yml
+  │   └── grafana
   └──examples  
      ├── commands.txt
      ├── templateFile
