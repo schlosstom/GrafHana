@@ -19,7 +19,7 @@ scrape_configs:
     labels:
       job: service-available
       host: ext
-      __path__: /var/log/system_availability_*.trc
+      __path__: /var/log/*/system_availability_*.trc
   pipeline_stages:
   - match:
       selector: '{job="service-available"}'

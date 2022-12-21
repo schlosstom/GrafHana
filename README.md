@@ -143,7 +143,7 @@ This dump provides also all the trace file from a special timeframe. The idea is
 as well. To gain first experiences in capturing offline traces and logs I've created two extra Docker container. One is a normal 
 Grafana container (to separate it from the life monitoring) and the other one contains promtail, loki and logcli.
 
-All logs should be placed under ext-logs/logs/. There is a seperate docker-compose file to create and run these container.   
+All logs should be placed in a subfolder under ext-logs/logs/ (for example: ext-logs/logs/**my-trace/**). There is a seperate docker-compose file to create and run these container.   
 The following command will create and start **GrafHANA-ext**:
 
 **docker-compose -f docker-compose.ext-logs.yaml up -d**
@@ -153,6 +153,12 @@ The following command will create and start **GrafHANA-ext**:
 Because Loki is original not created to capture older logs, you mind run into some problems, expecially in relation to timestamps.
 There is also no dashboard available but is is possible to use the Explore function of Grafana. 
 **GrafHANA-ext** might become an extra Git project in the future.
+
+## Current supported trace files:
+
+ * system_availability_*.trc
+ * nameserver*.trc
+
 
 
 # Loki Dashboad examples
