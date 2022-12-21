@@ -20,10 +20,6 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
   * grafana
       * grafana dashboard
 
-  * promtail-ext
-      * an extra promtail container where you can but external logs and traces 
-
-
 
 
 # Project structure
@@ -45,10 +41,6 @@ to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compo
   ├── loki
   │       ├── data
   │       └── loki.yaml
-  ├── promtail-ext
-  │   ├── logs
-  │   └── etc
-  │       └── promtail.yml
   ├── prometheus
   │       └── prometheus.yml
   └──examples  
@@ -110,7 +102,7 @@ They have to download and add separately.
 	  **docker-compose --compatibility down**  
     The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
     Also the config files prometheus.yml, promtail.yml and loki.yaml.  
-    **All Grafana (and loki, prometheus) data and HANA DB changes will get lost.**
+    **Any  HANA DB changes will get lost.**
 
 
 # Details
@@ -123,16 +115,6 @@ The config is currently collecting the following files:
  *  SAP tracefiles *.trc
  *  SAP logfiles *.log
  *  system_availability*.trc
-
-## Promtail-ext
-An promtail client outside of HANA where logs and trace file can be copied (grafhana/promtail-ext/logs/).  
-(the promtail config is nearly the same like above but with the Lable **hostname=extern** )
-
-
-## Known issues
- 
- * The grafana container is running as user ID 1000. If this is not the ID you run docker-compose, permissions problems could happened. 
-To avoid that, it is recommended to change the ID in the file **.env** to the local user.
 
 
 ## Improvements 
@@ -152,6 +134,25 @@ The following steps are needed to get it permanent running with docker-compose:
 				
 **Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
+
+# Using external logs with GrafHANA-ext (beta)
+Especially for support it is often usefull to have an overview about different logs in a special timeframe. 
+SAP is using a so called "HANA Full System Info Dump" (see SAP Note 2573880 - FAQ: SAP HANA Full System Info Dump)
+for collecting data when something goes wrong and they need to analyse customer systems.
+This dump provides also all the trace file from a special timeframe. The idea is to use GrafHANA-ext for analysing these traces 
+as well. To gain first experiences in capturing offline traces and logs I've created two extra Docker container. One is a normal 
+Grafana container (to separate it from the life monitoring) and the other one contains promtail, loki and logcli.
+
+All logs should be placed under ext-logs/logs/. There is a seperate docker-compose file to create and run these container.   
+The following command will create and start GrafHANA-ext:
+
+ # docker-compose -f docker-compose.ext-logs.yaml up -d
+
+**Important:** At the moment GrafHANA-ext is a Beta version. 
+
+Because Loki is original not created to capture older logs, you mind run into some problems, expecially in relation to timestamps.
+There is also no dashboard available but is is possible to use the Explore function of Grafana. 
+GrafHANA-ext might become an extra Git project in the future.
 
 
 # Loki Dashboad examples
