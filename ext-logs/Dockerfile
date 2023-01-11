@@ -6,6 +6,7 @@ RUN zypper --non-interactive in vim \
 																netcat-openbsd \
                                 unzip \
                                 tar \
+																sudo \
                                 gzip 
 
 RUN curl -O -L https://github.com/grafana/loki/releases/download/v2.7.1/promtail-linux-amd64.zip

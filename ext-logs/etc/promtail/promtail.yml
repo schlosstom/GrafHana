@@ -84,6 +84,3 @@ scrape_configs:
           format: RFC3339Nano
           action_on_failure: skip
 
-
-
-
