@@ -96,6 +96,23 @@ scrape_configs:
       job: backup
       host: hana01
       __path__: /usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log
-    
 
 
+# Collecting stdout and stderr of each docker container.
+# Labels are:
+#   - container: hana01 grafana loki promtail-ext prometheus
+#   - logstream: stdout stderr
+- job_name: container_log
+  docker_sd_configs:
+    - host: unix:///var/run/docker.sock
+      refresh_interval: 5s
+      filters:
+        - name: name
+          values: [hana01,grafana,loki,promtail-ext,prometheus]
+  relabel_configs:
+    - source_labels: ['__meta_docker_container_name']
+      regex: '/(.*)'
+      target_label: 'container'
+    - source_labels: ['__meta_docker_container_log_stream']
+      target_label: 'logstream'
+            

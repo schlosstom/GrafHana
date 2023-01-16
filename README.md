@@ -129,14 +129,14 @@ The config is currently collecting the following files:
 
 
 ## Improvements 
-It is possible to run **docker commit hana hana2** after HANA is completely installed. This will create a copy of the current 
+It is possible to run **docker commit** after HANA is completely installed. This will create a copy of the current 
 state of the hana container. It is then possible to use that copy as a new image with a **completely installed HANA**. 
 
 The following steps are needed to get it permanent running with docker-compose:
 
 1. Run the first time **docker-compose --compatibility up -d** like describe above.  
 2. Wait until HANA is complete install.  
-3. Run the command: **docker commit hana hana2** to get a new docker image.  
+3. Run the command: **docker commit hana01 hana2** to get a new docker image.  
 4. Stop the containers with **docker-compose --compatibility down**  
 5. Change the following lines in docker-compose.yaml:  
 			1. **image: hana:latest** to **image: hana2:latest**  
