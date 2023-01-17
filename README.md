@@ -188,7 +188,8 @@ There is also no dashboard available but is is possible to use the Explore funct
 
  * system_availability_*.trc
  * nameserver*.trc
- * messages.txt (from supportconfig)
+ * messages.txt from supportconfig (please use only the /var/log/messages part)  
+  (it can be captured with the following command:  awk '/^\# \/var\/log\/messages/,0' supportconfig/messages.txt > messages.txt )
 
 
 
