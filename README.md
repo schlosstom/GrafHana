@@ -1,10 +1,21 @@
 # GrafHana
 
 GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing **queries** and **metrics** related to a HANA DB. 
-The underlying system should have at least 16G of RAM and about 50 GB disk space. CPU for the HANA docker container is limited 
-to 2.5 CPUs to avoid any high CPU pressure of the whole system (see docker-compose.yaml:limits: cpus: '2.5')
 
-**Running docker-compose the following container will be created:**
+
+
+# Why GrafHana:
+
+  * Easy to deploy within 15 min.
+  * A Laptop with >= 16 GB of RAM is enough.
+  * CPUs are limited to 2.5 
+  * All Grafana components are already configured in relation to HANA DB .
+  * GrafHana is using template files for the installation. No interaction is needed at all.  
+  * Beside docker, no other special packages are needed on the system.
+  * Persistent volumes are used to not lose any data. (Grafana components only)
+ 
+
+# Containers
 
   * hana01 
       * hana 2.0 (HANA installation source is needed - see below)
@@ -79,10 +90,16 @@ They have to download and add separately.
   3. Copy the files to the directory hana (see Directory structure above)  
      In our example we only need **DATA_UNIT/HDB_SERVER_LINUX_X86_64/** (it is about 4G).
 
-  4. Because we install HANA in batch mode we have to create the config files first.  
-     **./hdblcm --dump_configfile_template=templateFile --action install**  
-     The file **templateFile** and **templateFile.xml** can be changed to you needs.    
-     An example can be found in the folder example and can be used as well.   
+  4. Because we install HANA in batch mode we need two templateFiles:
+
+        * **templateFile.xml** with ann the HANA configuration
+				* **tempateFile** where all the passwords are stored
+
+     Already prepared example files can be find in the folder **example**.
+     
+     To create the config files from scratch the following command is needed:
+     **./hdblcm --dump_configfile_template=templateFile --action install**
+
 		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**.
 
 
@@ -114,6 +131,8 @@ They have to download and add separately.
     The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
     Also the config files prometheus.yml, promtail.yml and loki.yaml.  
     **Any  HANA DB changes will get lost.**
+  
+Default password for HANA is **Suse1234**
 
 
 # Details
