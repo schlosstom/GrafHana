@@ -92,10 +92,10 @@ They have to download and add separately.
 
   4. Because we install HANA in batch mode we need two templateFiles:
 
-        * **templateFile.xml** with ann the HANA configuration
-        * **tempateFile** where all the passwords are stored
+        * **templateFile.xml** containing the HANA configuration.
+        * **tempateFile** where all the passwords are stored.
 
-     Already prepared example files can be find in the folder **example**.
+     Already prepared example files can be find in the folder [example](examples/)
      
      To create the config files from scratch the following command is needed:  
      **./hdblcm --dump_configfile_template=templateFile --action install**
