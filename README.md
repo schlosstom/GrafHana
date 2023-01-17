@@ -8,9 +8,9 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
 
   * Easy to deploy within 15 min.
   * A Laptop with >= 16 GB of RAM is enough.
-  * CPUs are limited to 2.5 
-  * All Grafana components are already configured in relation to HANA DB .
-  * GrafHana is using template files for the installation. No interaction is needed at all.  
+  * CPUs are limited to 2.5 to not decrease the overall performance of the system to much. 
+  * All Grafana components are already pre-configured and can be used out of the box.
+  * GrafHana is using template files for the installation. No interaction during the installation is needed at all.  
   * Beside docker, no other special packages are needed on the system.
   * Persistent volumes are used to not lose any data. (Grafana components only)
  
