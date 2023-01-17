@@ -97,10 +97,10 @@ They have to download and add separately.
 
      Already prepared example files can be find in the folder **example**.
      
-     To create the config files from scratch the following command is needed:
+     To create the config files from scratch the following command is needed:  
      **./hdblcm --dump_configfile_template=templateFile --action install**
 
-		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**.
+		 In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**  
 
 
 # Deployment
