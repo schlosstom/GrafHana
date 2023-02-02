@@ -55,16 +55,6 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
   │       └── loki.yaml
   ├── prometheus
   │       └── prometheus.yml
-  ├── ext-logs
-  │   ├── Dockerfile
-  │   ├── etc
-  │   │   ├── grafana
-  │   │   │   └── grafana.ini
-  │   │   ├── loki
-  │   │   │   └── loki.yaml
-  │   │   └── promtail
-  │   │       └── promtail.yml
-  │   └── grafana
   └──examples  
      ├── commands.txt
      ├── templateFile
@@ -165,31 +155,9 @@ The following steps are needed to get it permanent running with docker-compose:
 **Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
 
-# Using external logs with GrafHANA-ext (beta)
-Especially for support it is often usefull to have an overview about different logs in a special timeframe. 
-SAP is using a so called "HANA Full System Info Dump" (see SAP Note 2573880 - FAQ: SAP HANA Full System Info Dump)
-for collecting data when something goes wrong and they need to analyse customer systems.
-This dump provides also all the trace file from a special timeframe. The idea is to use **GrafHANA-ext** for analysing these traces 
-as well. To gain first experiences in capturing offline traces and logs I've created two extra Docker container. One is a normal 
-Grafana container (to separate it from the life monitoring) and the other one contains promtail, loki and logcli.
+# Using external logs with GrafHANA
 
-All logs should be placed in a subfolder under ext-logs/logs/ (for example: ext-logs/logs/**my-trace/**). There is a seperate docker-compose file to create and run these container.   
-The following command will create and start **GrafHANA-ext**:
-
-**docker-compose -f docker-compose.ext-logs.yaml up -d**
-
-**Important:** At the moment **GrafHANA-ext** is a **Beta** version. 
-
-Because Loki is original not created to capture older logs, you mind run into some problems, expecially in relation to timestamps.
-There is also no dashboard available but is is possible to use the Explore function of Grafana. 
-**GrafHANA-ext** might become an extra Git project in the future.
-
-## Currently supported trace files:
-
- * **'system_availability_*.trc'** 
- * **'nameserver*.trc'** 
- * **'messages.txt'** from supportconfig (please use only the /var/log/messages part)  
-  (it can be captured with the following command:  **awk '/^\# \/var\/log\/messages/,0' supportconfig/messages.txt > messages.txt** )
-
+This feature has been moved to a separate project.
+Please see new repository called: [Grafhista](https://gitlab.suse.de/tschloss/grafhista).
 
 
