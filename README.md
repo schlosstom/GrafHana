@@ -1,4 +1,4 @@
-# GrafHana
+![GrafHana logo](examples/logo01.png)
 
 GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing **queries** and **metrics** related to a HANA DB. 
 
