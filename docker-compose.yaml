@@ -20,10 +20,7 @@ services:
     user: "$UserID"
 
   loki:
-    build: 
-      context: .
-      dockerfile: Dockerfile-loki
-    image: loki:latest
+    image: grafana/loki:2.6.1
     container_name: loki
     ports:
       - 3100:3100
