@@ -12,11 +12,6 @@ docker-compose --compatibility up -d
 docker-compose --compatibility restart  promtail-ext
 ```
 
-## Starting GrafHANA-ext 
-```
-docker-compose -f docker-compose.ext-logs.yaml up -d
-```
-
 ## Usefull commands within the GrafHANA container
 ```
 # Login into the container
@@ -41,10 +36,4 @@ cat templateFile.xml | ./hdblcm --action=install -b --configfile=templateFile --
 
 ```
 
-## Commands to prepare logs
-
-### Capture only /var/log/messages (but not /var/log/warn or /var/log/localmessages)
-```
-awk '/^\# \/var\/log\/messages/,0' supportconfig/messages.txt > messages.txt
-```
 
