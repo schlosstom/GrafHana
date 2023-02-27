@@ -21,8 +21,6 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
       * hana 2.0 (HANA installation source is needed - see below)
       * promtail
       * node-exporter
-
-  * loki
       * grafana loki
 
   * prometheus
@@ -33,32 +31,32 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
 
 
 
-# Project structure
+# Project structure (shortened)
 
 ```
 
-  ├── docker-compose.yaml
-  ├── docker-compose.ext-logs.yaml
-  ├── Dockerfile
-  ├── grafana
-  │   ├── data
-  │   └── etc
-  ├── hana
-  │   ├── (DATA_UNITS)
-  │   │   └── (HDB_SERVER_LINUX_X86_64)
-  │   ├── promtail
-  │   │   └── etc
-  │   │       └── promtail.yml
-  │   └── start.sh
-  ├── loki
-  │       ├── data
-  │       └── loki.yaml
-  ├── prometheus
-  │       └── prometheus.yml
-  └──examples  
-     ├── commands.txt
-     ├── templateFile
-     └── templateFile.xml
+ ├── docker-compose.yaml
+ ├── Dockerfile
+ ├── examples
+ │   ├── commands.md
+ │   ├── templateFile
+ │   └── templateFile.xml
+ ├── grafana
+ │   ├── data
+ │   │   └── grafana.db
+ │   └── etc
+ │       └── grafana.ini
+ ├── hana
+ │   ├── (DATA_UNITS)
+ │   │   └── (HDB_SERVER_LINUX_X86_64)
+ │   └── etc
+ │       └── conf
+ │           ├── loki.yaml
+ │           ├── promtail.yml
+ │           └── rules
+ ├── prometheus
+ │   └── prometheus.yml
+ └─── README.md
 
 ```
 

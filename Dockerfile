@@ -24,9 +24,10 @@ RUN curl -O -L "https://github.com/prometheus/node_exporter/releases/download/v1
 RUN tar xf node_exporter-1.4.0.linux-amd64.tar.gz
 RUN cp node_exporter-1.4.0.linux-amd64/node_exporter /usr/bin/
 
-
-
-
-
+# Install loki
+RUN curl -O -L "https://github.com/grafana/loki/releases/download/v2.7.1/loki-linux-amd64.zip"
+RUN unzip loki-linux-amd64.zip
+RUN cp loki-linux-amd64 /usr/bin/
+RUN mkdir /etc/loki/
 
 
