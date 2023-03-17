@@ -13,7 +13,7 @@ services:
       - grafana
     volumes:
       - ./grafana/data:/var/lib/grafana
-      - ./grafana/etc:/etc/grafana/  
+      - ./conf/grafana.ini:/etc/grafana/grafana.ini
         
     environment:
       - GF_PATHS_CONFIG=/etc/grafana/grafana.ini
@@ -27,7 +27,21 @@ services:
     networks:
       - grafana
     volumes:
-      - ./prometheus:/etc/prometheus
+      - ./conf/prometheus.yml:/etc/prometheus/prometheus.yml
+
+# TODO: This is in preparation for alerting via mail
+#  alertmanager:
+#    image: prom/alertmanager
+#    container_name: alertmanager
+#    command:
+#      - '--config.file=/etc/alertmanager/config.yml'
+#      - '--storage.path=/alertmanager'
+#    volumes:
+#      - ./conf/alertmanager.yml:/etc/alertmanager/config.yml
+#    ports:
+#      - 9093:9093
+#    networks:
+#      - grafana
 
   hana:
     build: .
@@ -41,7 +55,8 @@ services:
       - grafana
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
-      - ./hana/etc/conf:/etc/conf
+      - ./conf/promtail.yml:/etc/promtail.yml
+      - ./conf/loki/loki.yaml:/etc/loki/loki.yaml 
       - /var/run/docker.sock:/var/run/docker.sock  
     deploy:
       resources:
@@ -52,9 +67,9 @@ services:
       - /bin/bash
       - -c
       - |
-        promtail-linux-amd64 -config.file=/etc/conf/promtail.yml &
+        promtail-linux-amd64 -config.file=/etc/promtail.yml &
         node_exporter &
-        loki-linux-amd64 -config.file=/etc/conf/loki.yaml &
+        loki-linux-amd64 -config.file=/etc/loki/loki.yaml &
         cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
         sleep infinity
 

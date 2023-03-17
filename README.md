@@ -29,34 +29,32 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
   * grafana
       * grafana dashboard
 
-
+  * (alertmanager)
+      * (alertmanager for e.g. email notify (not yet implemented))
 
 # Project structure (shortened)
 
 ```
-
- ├── docker-compose.yaml
- ├── Dockerfile
- ├── examples
- │   ├── commands.md
- │   ├── templateFile
- │   └── templateFile.xml
- ├── grafana
- │   ├── data
- │   │   └── grafana.db
- │   └── etc
- │       └── grafana.ini
- ├── hana
- │   ├── (DATA_UNITS)
- │   │   └── (HDB_SERVER_LINUX_X86_64)
- │   └── etc
- │       └── conf
- │           ├── loki.yaml
- │           ├── promtail.yml
- │           └── rules
- ├── prometheus
- │   └── prometheus.yml
- └─── README.md
+├── conf
+│   ├── alertmanager.yml
+│   ├── grafana.ini
+│   ├── loki
+│   │   ├── loki.yaml
+│   │   └── rules
+│   ├── prometheus.yml
+│   └── promtail.yml
+├── docker-compose.yaml
+├── Dockerfile
+├── examples
+│   │   [...]
+│   ├── templateFile
+│   └── templateFile.xml
+├── grafana
+│   └── data
+├── hana
+│   └── (DATA_UNITS)
+│       └── (HDB_SERVER_LINUX_X86_64)
+└── README.md
 
 ```
 
