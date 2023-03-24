@@ -36,26 +36,26 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
 
 ```
 ├── conf
-│   ├── alertmanager.yml
 │   ├── grafana.ini
 │   ├── loki
 │   │   ├── loki.yaml
 │   │   └── rules
+│   │       └── rules.yml
+│   ├── prometheus-rules.yml
 │   ├── prometheus.yml
 │   └── promtail.yml
 ├── docker-compose.yaml
 ├── Dockerfile
 ├── examples
-│   │   [...]
+│  [...] 
+│   ├── commands.md
+│   ├── logo01.png
 │   ├── templateFile
 │   └── templateFile.xml
 ├── grafana
 │   └── data
-├── hana
-│   └── (DATA_UNITS)
-│       └── (HDB_SERVER_LINUX_X86_64)
+│       └── grafana.db
 └── README.md
-
 ```
 
 **Important:**  
