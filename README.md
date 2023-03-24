@@ -140,18 +140,25 @@ Default password for HANA is **Suse1234**
 
 # Details
 
-## Promtail
-The config is currently collecting the following files:
-(Label: **hostname=hana01**)
+#### Log Aggregation
+GrafHana is currently collecting the following files whith Promtail:
 
- *  stdout and stderr of each container.
- *  SAP tracefiles *.trc
- *  SAP logfiles *.log
- *  system_availability*.trc
+ *  backup logs
+ *  indexserver traces
+ *  nameserver traces
+ *  system_availability traces
+
+#### Monitoring
+On deploying GrafHana, Prometheus and its node-exporter is running out of the box. There is also a Node Exporter Dashboard available.
+
+#### Alert Manager
+Prometheus and Loki are able handle rules to the Alert Manager. The Alert Manager can then be configured to e.g. send out mails once a rule is triggert.
+The file ```alertmanager.yml-edit_me``` can be used as a templete to send out such mails notifications. A simple prometheus rule file is also available which monitors the MTU of the local network device as a simple example. See the comments in ```conf/prometheus-rules.yml``` for details.
 
 
-## Improvements 
-#### Run Grafana with an already installed HANA
+# Make GrafHana even faster
+
+#### Run GrafHana with an already installed HANA
 On default, if you run GrafHana the HANA DB will always installed from scratch. It is however possible to take a "screenshot" from the current running container with the command ```docker commit```. This will create a image copy of the current state of the hana container. 
 
 The following steps are needed to get it permanent running with docker-compose:
@@ -170,7 +177,7 @@ The following steps are needed to get it permanent running with docker-compose:
 
 # Using external logs with GrafHANA
 
-This feature has been moved to a separate project.
+This feature has been moved to a separate project.   
 Please see new repository called: [Grafhista](https://gitlab.suse.de/tschloss/grafhista).
 
 
