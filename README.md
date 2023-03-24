@@ -26,11 +26,15 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
   * prometheus
       * grafana prometheus
    
+  * loki
+      * grafana loki 
+
   * grafana
       * grafana dashboard
 
-  * (alertmanager)
-      * (alertmanager for e.g. email notify (not yet implemented))
+  * alertmanager
+      * alertmanager for e.g. email notify 
+
 
 # Project structure (shortened)
 
@@ -41,6 +45,7 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
 │   │   ├── loki.yaml
 │   │   └── rules
 │   │       └── rules.yml
+|   ├── alertmanager.yml.edit_me
 │   ├── prometheus-rules.yml
 │   ├── prometheus.yml
 │   └── promtail.yml
@@ -88,6 +93,8 @@ They have to download and add separately.
 
      In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**
 
+  5. Edit and rename the file alertmanager.yml.edit_me to you needs.
+
 
 # Deployment
 
@@ -104,6 +111,9 @@ They have to download and add separately.
 
   * Grafana Prometheus:  
     **http://localhost:9090**
+
+  * Alertmanager:
+    **http://localhost:9093**   
 
   * Exec into HANA:  
     **docker exec -it hana01 /bin/bash**
