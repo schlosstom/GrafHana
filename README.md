@@ -1,7 +1,7 @@
 ![GrafHana logo](examples/logo01.png)
 
-GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing **queries** and **metrics** related to a HANA DB. 
-
+GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing **queries** and **metrics** related to a HANA DB. **Please note that HANA running inside the container was never created and tested for productive use at all.** These container has only a extreamly minimum of packages to get the HANA started.
+It also limits CPU usage and memory to a absolute minimum. 
 
 
 # Why GrafHana:
@@ -10,7 +10,7 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
   * A Laptop with >= 16 GB of RAM is enough.
   * CPUs are limited to 2.5 to not decrease the overall performance of the system to much. 
   * All Grafana components are already pre-configured and can be used out of the box.
-  * GrafHana is using template files for the installation. No interaction during the installation is needed at all.  
+  * The HANA installation of GrafHana is using template files for the installation. No interaction during the installation is needed at all.  
   * Beside docker, no other special packages are needed on the system.
   * Persistent volumes are used to not lose any data. (Grafana components only)
  
@@ -60,73 +60,75 @@ GrafHana (Grafana and HANA on docker) is a collection of docker containers for d
 ├── grafana
 │   └── data
 │       └── grafana.db
+├── hana
+│   └── (DATA_UNITS)
+│        └── (HDB_SERVER_LINUX_X86_64)
+│            [...]
+│             ├── (templateFile)
+│             └── (templateFile.xml)
 └── README.md
 ```
 
 **Important:**  
-The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not included.
-They have to download and add separately.
+The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not included. They have to download and add separately.
 
 ---
 
 
 # Preparation
 
-  **The system to run all the container needs at least 16 GB RAM and about 50 GB of diskspace.**
+  **To run all the container you need at least 16 GB RAM and about 50 GB of diskspace.**
 
-  1. Clone the repository: **git clone https://gitlab.suse.de/tschloss/grafhana.git**
+  1. Clone the repository: ```git clone https://gitlab.suse.de/tschloss/grafhana.git```
 
   2. Download and unpack the original HANA sources from SAP.
 
-  3. Copy the files to the directory hana (see Directory structure above)  
-     In our example we only need **DATA_UNIT/HDB_SERVER_LINUX_X86_64/** (it is about 4G).
-
+  3. Copy or symlink the HANA source files to the directory hana/ (see Directory structure above)  
+     In our example we only need ```DATA_UNIT/HDB_SERVER_LINUX_X86_64``` (it is about 4G). 
+   
   4. Because we install HANA in batch mode we need two templateFiles:
 
-        * **templateFile.xml** containing the HANA configuration.
-        * **tempateFile** where all the passwords are stored.
+        * ```templateFile.xml``` containing the HANA configuration.
+        * ```tempateFile``` where all the passwords are stored.
 
-     Already prepared example files can be find in the folder [example](examples/)
-     
-     To create the config files from scratch the following command is needed:  
-     **./hdblcm --dump_configfile_template=templateFile --action install**
+     Already prepared example files can be find in the folder [example](examples/)  
+          
+     The files has to be placed under ```hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64```   
+     .
 
-     In any case the files has to be placed under **hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64/**
+          If you like to create these template files from scratch the following command is needed: 
+           ./hdblcm --dump_configfile_template=templateFile --action install
 
-  5. Edit and rename the file alertmanager.yml.edit_me to you needs.
+
+  5. Edit and rename the file **alertmanager.yml.edit_me** to you needs.
 
 
 # Deployment
 
   Run:  
   **docker-compose --compatibility up -d**
-
-  **Note:** Running the first time the image **hana:latest** will be build based on the Docker file.  
-
+ 
 
 # Usage
 
-  * Grafana Dashboard:  
-    **http://localhost:3000**
+  * Grafana Dashboard: 
+    http://localhost:3000
 
-  * Grafana Prometheus:  
-    **http://localhost:9090**
+  * Grafana Prometheus: 
+    http://localhost:9090
 
-  * Alertmanager:
-    **http://localhost:9093**   
+  * Alertmanager: 
+    http://localhost:9093
 
-  * Exec into HANA:  
-    **docker exec -it hana01 /bin/bash**
+  * Exec into HANA: 
+  ```docker exec -it hana01 /bin/bash```
 
   * Progress of the HANA installation can be checked with:  
-    **docker logs -f hana01**
+    ```docker logs -f hana01```
 
-  * Stop the whole stack  
-    Run:  
-	  **docker-compose --compatibility down**  
-    The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.  
-    Also the config files prometheus.yml, promtail.yml and loki.yaml.  
-    **Any  HANA DB changes will get lost.**
+  * Stop the whole stack   
+	  ```docker-compose --compatibility down```
+    The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping. **Any  HANA DB changes will get lost.**
   
 Default password for HANA is **Suse1234**
 
