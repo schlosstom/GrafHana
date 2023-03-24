@@ -120,15 +120,16 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
   * Alertmanager: 
     http://localhost:9093
 
-  * Exec into HANA: 
+  * Exec into HANA:  
   ```docker exec -it hana01 /bin/bash```
 
   * Progress of the HANA installation can be checked with:  
     ```docker logs -f hana01```
 
   * Stop the whole stack   
-	  ```docker-compose --compatibility down```
-    The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping. **Any  HANA DB changes will get lost.**
+	  ```docker-compose --compatibility down```   
+    The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.   
+    **Any  HANA DB changes will get lost.**
   
 Default password for HANA is **Suse1234**
 
