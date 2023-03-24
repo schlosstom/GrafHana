@@ -1,0 +1,19 @@
+groups: 
+  - name: GrafHana
+    rules:
+      # Test alert to see if alerting is working at all
+      # docker exec -it hana01 /bin/bash
+      # zypper in iroute2
+      # ip link set mtu 9000 dev lo
+      # Default is: 65536
+      - alert: mtu
+        expr: node_network_mtu_bytes{device="lo"} == 9000
+        for: 1m
+        labels:
+        annotations:
+          title: MTU has been changed
+          description:  MTU has been changed to 9000
+
+
+
+

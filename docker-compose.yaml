@@ -19,6 +19,21 @@ services:
       - GF_PATHS_CONFIG=/etc/grafana/grafana.ini
     user: "$UserID"
 
+  loki:
+    image: grafana/loki:2.7.4
+    container_name: loki
+    volumes:
+      - ./conf/loki/loki.yaml:/etc/loki/loki.yaml
+      - ./conf/loki/rules/rules.yml:/etc/loki/rules/rules.yml  
+    entrypoint:
+      - /usr/bin/loki
+      - -config.file=/etc/loki/loki.yaml
+#      - -log.level=debug  
+    ports:
+      - "3100:3100"
+    networks:
+      - grafana
+
   prometheus:
     image: prom/prometheus
     container_name: prometheus
@@ -28,20 +43,21 @@ services:
       - grafana
     volumes:
       - ./conf/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./conf/prometheus-rules.yml:/etc/prometheus/rules.yml
 
-# TODO: This is in preparation for alerting via mail
-#  alertmanager:
-#    image: prom/alertmanager
-#    container_name: alertmanager
-#    command:
-#      - '--config.file=/etc/alertmanager/config.yml'
-#      - '--storage.path=/alertmanager'
-#    volumes:
-#      - ./conf/alertmanager.yml:/etc/alertmanager/config.yml
-#    ports:
-#      - 9093:9093
-#    networks:
-#      - grafana
+  alertmanager:
+    image: prom/alertmanager
+    container_name: alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/config.yml'
+      - '--storage.path=/alertmanager'
+    volumes:
+      - ./conf/alertmanager.yml:/etc/alertmanager/config.yml
+    ports:
+      - 9093:9093
+      - 25:25  
+    networks:
+      - grafana
 
   hana:
     build: .
@@ -49,14 +65,11 @@ services:
     container_name: hana01
     hostname: hana01
     privileged: true
-    ports:
-      - 3100:3100
     networks:
       - grafana
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
       - ./conf/promtail.yml:/etc/promtail.yml
-      - ./conf/loki/loki.yaml:/etc/loki/loki.yaml 
       - /var/run/docker.sock:/var/run/docker.sock  
     deploy:
       resources:
@@ -69,7 +82,6 @@ services:
       - |
         promtail-linux-amd64 -config.file=/etc/promtail.yml &
         node_exporter &
-        loki-linux-amd64 -config.file=/etc/loki/loki.yaml &
         cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
         sleep infinity
 

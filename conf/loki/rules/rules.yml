@@ -2,19 +2,17 @@ groups:
   - name: rate-alerting
     rules:
       - alert: HighLogRate
-        expr: 'count_over_time({filename="/usr/sap/HA0/HDB00/hana01/trace/DB_HA0/backup.log"} |= "BACKUP"[10s]) > 2'
+        expr: 'sum(count_over_time({job="backup"}[30s])) > 1'
         for: 1m
         labels:
-            severity: warning
-            team: schlossi
-            category: logs
+          job: myjob
+          alertname: myalert
+          severity: warning
+          team: schlossi
+          category: logs
         annotations:
-            title: "Too many backups "
-            description: "We have seen too many backups"
-            impact: "impact"
-            action: "action"
-            dashboard: "https://grafana.com/service-dashboard"
-            logurl: "https://grafana.com/log-explorer"
+          title: "Too many backups "
+          description: "We have seen too many backups"
 
 
 
