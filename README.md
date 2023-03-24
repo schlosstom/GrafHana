@@ -147,8 +147,8 @@ The config is currently collecting the following files:
 
 
 ## Improvements 
-It is possible to run ```docker commit``` after HANA is completely installed. This will create a copy of the current 
-state of the hana container. It is then possible to use that copy as a new image with a **completely installed HANA**. 
+#### Run Grafana with an already installed HANA
+On default, if you run GrafHana the HANA DB will always installed from scratch. It is however possible to take a "screenshot" from the current running container with the command ```docker commit```. This will create a image copy of the current state of the hana container. 
 
 The following steps are needed to get it permanent running with docker-compose:
 
