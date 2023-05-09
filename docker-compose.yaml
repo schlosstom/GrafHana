@@ -65,11 +65,15 @@ services:
     container_name: hana01
     hostname: hana01
     privileged: true
+    ports:
+      - 9115:9115
+      - 9100:9100  
     networks:
       - grafana
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
       - ./conf/promtail.yml:/etc/promtail.yml
+      - ./conf/blackbox.yml:/etc/blackbox.yml
       - /var/run/docker.sock:/var/run/docker.sock  
     deploy:
       resources:
@@ -80,8 +84,8 @@ services:
       - /bin/bash
       - -c
       - |
-        promtail-linux-amd64 -config.file=/etc/promtail.yml &
+        promtail-linux-amd64 -config.file=/etc/promtail.yml &  
         node_exporter &
+        blackbox_exporter --config.file=/etc/blackbox.yml &
         cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
-        sleep infinity
-
+        sleep infinity 
