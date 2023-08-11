@@ -153,7 +153,7 @@ GrafHana is currently collecting the following files whith Promtail:
 On deploying GrafHana, Prometheus and its node-exporter is running out of the box. There is also a Node Exporter Dashboard available.
 
 #### Alerting
-Prometheus and Loki Alerts vial Alertmanager are possible. (see [Usefull Tips - Using Alerts](#Using-Alerts))
+Prometheus and Loki Alerts vial Alertmanager are possible. (see [Usefull Tips - Using Alerts](#using-alerts))
 
 
 # Usefull Tips
@@ -183,7 +183,7 @@ There is now a new enviroment file named ".env-noHANA" which can be used with th
 Because these new file has ```HANA=""``` in it the HANA DB will not started.
 
 
-#### Using Alerts
+#### <a name="using-alerts"></a>Using Alerts
 Alerts can configured in different way's and for different sources. GrafHana is currently able to 
 use Prometheus and Loki rules. there is a template/example for each rule type available:
 
