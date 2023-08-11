@@ -147,9 +147,14 @@ GrafHana is currently collecting the following files whith Promtail:
  *  indexserver traces
  *  nameserver traces
  *  system_availability traces
+ *  /var/log/messages from the docker host
 
 #### Monitoring
 On deploying GrafHana, Prometheus and its node-exporter is running out of the box. There is also a Node Exporter Dashboard available.
+
+#### Alerting
+Prometheus and Loki Alerts vial Alertmanager are possible. (see [Usefull Tips - Using Alerts](#Using Alerts))
+
 
 # Usefull Tips
 
