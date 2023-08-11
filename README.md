@@ -206,7 +206,7 @@ long as you do not need any alerting.
 #### Using external logs with GrafHANA
 
 This feature has been moved to a separate project.   
-Please see new repository called: [Grafhista](https://gitlab.suse.de/tschloss/grafhista).
+Please see new repository called: [Grafhista](https://github.com/schlosstom/GrafHista).
 
 
 # Changelogs
