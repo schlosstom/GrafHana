@@ -151,11 +151,6 @@ GrafHana is currently collecting the following files whith Promtail:
 #### Monitoring
 On deploying GrafHana, Prometheus and its node-exporter is running out of the box. There is also a Node Exporter Dashboard available.
 
-#### Alert Manager
-Prometheus and Loki are able handle rules to the Alert Manager. The Alert Manager can then be configured to e.g. send out mails once a rule is triggert.
-The file ```alertmanager-template.yml``` can be used as a templete to send out such mails notifications. A simple prometheus rule file is also available which monitors the MTU of the local network device as a simple example. See the comments in ```conf/prometheus-rules.yml``` for details.
-
-
 # Usefull Tips
 
 #### Run GrafHana with an already installed HANA
