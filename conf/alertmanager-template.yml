@@ -1,9 +1,9 @@
 global:
   resolve_timeout: 5m
   smtp_smarthost: '<mailserver>'
-  smtp_from: ''
-  smtp_auth_username: ''
-  smtp_auth_password: ''
+  smtp_from: '<mail-address>'
+  smtp_auth_username: '<username>'
+  smtp_auth_password: '<passwd>'
   smtp_require_tls: true
 
 route:
@@ -13,13 +13,15 @@ route:
   repeat_interval: 4h
   receiver: 'email'
 
+
 receivers:
   - name: 'email'
     email_configs:
       - send_resolved: true
-        to: ''
-        from: ''
+        to: '<target mail-address>'
+        from: 'mail-address>'
         headers:
-          From: ''
+          From: <mail-address>
           Subject: '{{ template "email.default.subject" . }}'
           html: '{{ template "email.default.html" . }}'
+

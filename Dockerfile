@@ -11,7 +11,9 @@ RUN zypper --non-interactive in libatomic1 \
                                 unzip \
                                 tar \
                                 gzip \
-                                vim
+                                vim \
+                                iproute2 \
+                                netcat
 
 # Install promtail
 RUN curl -O -L "https://github.com/grafana/loki/releases/download/v2.6.1/promtail-linux-amd64.zip"
@@ -24,9 +26,7 @@ RUN curl -O -L "https://github.com/prometheus/node_exporter/releases/download/v1
 RUN tar xf node_exporter-1.4.0.linux-amd64.tar.gz
 RUN cp node_exporter-1.4.0.linux-amd64/node_exporter /usr/bin/
 
-# Install blackbox-expoter 
-RUN curl -O -L "https://github.com/prometheus/blackbox_exporter/releases/download/v0.23.0/blackbox_exporter-0.23.0.linux-amd64.tar.gz"
-RUN tar xf blackbox_exporter-0.23.0.linux-amd64.tar.gz
-RUN cp blackbox_exporter-0.23.0.linux-amd64/blackbox_exporter /usr/bin/
-
-
+# Install Blackbox exporter
+RUN curl -O -L "https://github.com/prometheus/blackbox_exporter/releases/download/v0.24.0/blackbox_exporter-0.24.0.linux-amd64.tar.gz"
+RUN tar xf blackbox_exporter-0.24.0.linux-amd64.tar.gz
+RUN cp blackbox_exporter-0.24.0.linux-amd64/blackbox_exporter  /usr/bin

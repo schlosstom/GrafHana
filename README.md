@@ -1,4 +1,4 @@
-![GrafHana logo](examples/logo01.png)
+'´'![GrafHana logo](examples/logo01.png)
 
 GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA database. It can also be used for getting familar with Grafana, Prometheus, Loki and Prometheus Alertmanager. And last but not least for getting first experiances on HANA.  
 
@@ -156,10 +156,10 @@ Prometheus and Loki are able handle rules to the Alert Manager. The Alert Manage
 The file ```alertmanager-template.yml``` can be used as a templete to send out such mails notifications. A simple prometheus rule file is also available which monitors the MTU of the local network device as a simple example. See the comments in ```conf/prometheus-rules.yml``` for details.
 
 
-# Make GrafHana even faster
+# Usefull Tips
 
 #### Run GrafHana with an already installed HANA
-On default, if you run GrafHana the HANA DB will always installed from scratch. It is however possible to take a "screenshot" from the current running container with the command ```docker commit```. This will create a image copy of the current state of the hana container. 
+On default, if you run GrafHana the HANA DB will always installed from scratch. Installing takes about 15 min. It is however possible to take a "screenshot" from the current running container with the command ```docker commit```. This will create a image copy of the current state of the hana container. 
 
 The following steps are needed to get it permanent running with docker-compose:
 
@@ -174,10 +174,44 @@ The following steps are needed to get it permanent running with docker-compose:
 				
 **Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
+#### Starting GrafHana without HANA
+It is sometimes usefull to not start/install the HANA DB but instead starting only all the Grafana tools. I use this often if I for example only want to troubleshoot my promtail or loki configuration. The latest version of the docker-compose.yaml file has the whole HANA Install line outsoureced to the env variable ```$HANA```. 
+There is now a new enviroment file named ".env-noHANA" which can be used with the following command:
 
-# Using external logs with GrafHANA
+``` docker-compose --compatibility --env-file .env-noHANA up -d ```
+
+Because these new file has ```HANA=""``` in it the HANA DB will not started.
+
+
+#### Using Alerts
+Alerts can configured in different way's and for different sources. GrafHana is currently able to 
+use Prometheus and Loki rules. there is a template/example for each rule type available:
+
+* Prometheus rule file: ```conf/prometheus/rules/rules.yml```
+* Loki rule file: ```conf/loki/rules/fake/rules.yaml ```
+ 
+ For both way's the prometheus alertmanager will be used to manage the alert's.
+ There is also a template alertmanager yaml file avaiable:
+
+ * ```alertmanager-template.yml``` 
+
+It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
+
+> IMPORTANT: Because alertmanager don't have any alertmanager.yml file on 
+default it will stop running immendiantely. This does not influence GrafHana itselfe as 
+long as you do not need any alerting.
+
+
+
+#### Using external logs with GrafHANA
 
 This feature has been moved to a separate project.   
 Please see new repository called: [Grafhista](https://gitlab.suse.de/tschloss/grafhista).
 
 
+# Changelogs
+
+* [....]
+* 2023-08-10 - Ingegrate the blackbox exporter.
+* 2023-08-10 - Loki alerts are now possible. 
+* 2023-08-11 - add alertmanager template file.

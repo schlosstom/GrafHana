@@ -1,9 +1,8 @@
 groups: 
-  - name: GrafHana
+  - name: Wrong MTU on hana01
     rules:
-      # Test alert to see if alerting is working at all
+      # To test the alert simply do:
       # docker exec -it hana01 /bin/bash
-      # zypper in iroute2
       # ip link set mtu 9000 dev lo
       # Default is: 65536
       - alert: mtu

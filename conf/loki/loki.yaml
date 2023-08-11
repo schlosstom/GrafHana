@@ -1,3 +1,8 @@
+# Loki defaults to running in multi-tenant mode.
+# Multi-tenant mode is set in the configuration with:
+# auth_enabled: false
+# When configured with "auth_enabled: false", Loki uses a single tenant.
+# The single tenant ID will be the string fake.
 auth_enabled: false
 
 server:
@@ -55,22 +60,16 @@ table_manager:
   retention_deletes_enabled: false
   retention_period: 0s
 
-
-
 ruler:
+  wal:
+    dir: /loki/ruler-wal
   storage:
     type: local
     local:
-      directory: /etc/loki/rules
+      directory: /rules
   rule_path: /tmp/loki-rules-scratch
   alertmanager_url: http://alertmanager:9093
-  ring:
-    kvstore:
-      store: inmemory
-  enable_api: true
   enable_alertmanager_v2: true
-
-
 query_scheduler:
   max_outstanding_requests_per_tenant: 2048
 

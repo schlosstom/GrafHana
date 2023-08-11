@@ -20,15 +20,15 @@ services:
     user: "$UserID"
 
   loki:
-    image: grafana/loki:2.7.4
+    image: grafana/loki:2.8.2
     container_name: loki
     volumes:
       - ./conf/loki/loki.yaml:/etc/loki/loki.yaml
-      - ./conf/loki/rules/rules.yml:/etc/loki/rules/rules.yml  
+      - ./conf/loki/rules/fake/rules.yml:/rules/fake/rules.yml  
     entrypoint:
       - /usr/bin/loki
       - -config.file=/etc/loki/loki.yaml
-#      - -log.level=debug  
+      - -log.level=debug  
     ports:
       - "3100:3100"
     networks:
@@ -42,15 +42,26 @@ services:
     networks:
       - grafana
     volumes:
-      - ./conf/prometheus.yml:/etc/prometheus/prometheus.yml
-      - ./conf/prometheus-rules.yml:/etc/prometheus/rules.yml
+      - ./conf/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./conf/prometheus/rules:/etc/prometheus/rules
+    entrypoint:
+      - /bin/prometheus
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus 
+      - --web.console.libraries=/usr/share/prometheus/console_libraries 
+      - --web.console.templates=/usr/share/prometheus/consoles 
+      - --web.enable-remote-write-receiver
+        #- --enable-feature=remote-write-receiver 
+
 
   alertmanager:
+    profiles: ["dev"] # only runs with dev profile 
     image: prom/alertmanager
     container_name: alertmanager
     command:
       - '--config.file=/etc/alertmanager/config.yml'
       - '--storage.path=/alertmanager'
+      - '--log.level=debug'  
     volumes:
       - ./conf/alertmanager.yml:/etc/alertmanager/config.yml
     ports:
@@ -67,14 +78,17 @@ services:
     privileged: true
     ports:
       - 9115:9115
-      - 9100:9100  
+      - 9100:9100
+      - 9680:9680 
     networks:
       - grafana
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
+      - ./hana/sap_host_exporter:/tmp/sap_host_exporter  
       - ./conf/promtail.yml:/etc/promtail.yml
-      - ./conf/blackbox.yml:/etc/blackbox.yml
+      - ./conf/blackbox.yml:/etc/blackbox.yml  
       - /var/run/docker.sock:/var/run/docker.sock  
+      - /var/log/:/logs  
     deploy:
       resources:
         limits:
@@ -87,5 +101,8 @@ services:
         promtail-linux-amd64 -config.file=/etc/promtail.yml &  
         node_exporter &
         blackbox_exporter --config.file=/etc/blackbox.yml &
-        cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
+        "$HANA" &
         sleep infinity 
+         
+
+

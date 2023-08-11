@@ -115,4 +115,24 @@ scrape_configs:
       target_label: 'container'
     - source_labels: ['__meta_docker_container_log_stream']
       target_label: 'logstream'
-            
+
+
+# Collecting /var/log/messages from docker host
+#
+- job_name: messages
+  static_configs:
+  - targets:
+      - localhost
+    labels:
+      job: systemlogs
+      host: nuc5
+      __path__: /logs/messages
+
+  pipeline_stages:
+  - match:
+      selector: '{job="systemlogs"}'
+      stages:
+      - regex:
+          expression: '^.* .* (?P<Unit>.*?)\[.*\]: .*$'
+      - labels:
+          Unit:
