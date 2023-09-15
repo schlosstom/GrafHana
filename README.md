@@ -25,6 +25,7 @@ Onced prepared it also can be used for demos running on any Laptop with at least
       * hana 2.0 (HANA installation source is needed - see below)
       * promtail
       * node-exporter
+      * blackbox-exporter
       * grafana loki
 
   * prometheus
@@ -49,9 +50,12 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 │   │   ├── loki.yaml
 │   │   └── rules
 │   │       └── rules.yml
-|   ├── alertmanager.yml.edit_me
-│   ├── prometheus-rules.yml
-│   ├── prometheus.yml
+│   ├── alertmanager.yml
+│   ├── alertmanager-template.yml
+│   ├── blackbox.yaml
+│   ├── prometheus
+│   │   ├── prometheus-rules.yml
+│   │   └── prometheus.yml
 │   └── promtail.yml
 ├── docker-compose.yaml
 ├── Dockerfile
@@ -97,14 +101,14 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
 
      Already prepared example files can be find in the folder [example](examples/)  
           
-     The files has to be placed under ```hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64```   
+     These files has to be placed under ```hana/DATA_UNIT/HDB_SERVER_LINUX_X86_64```   
      .
 
           If you like to create these template files from scratch the following command is needed: 
            ./hdblcm --dump_configfile_template=templateFile --action install
 
 
-  5. Edit and rename the file **alertmanager.yml.edit_me** to you needs.
+  5. Edit and rename the file **alertmanager-template.yml** to you needs.
 
 
 # Deployment
@@ -197,10 +201,6 @@ use Prometheus and Loki rules. there is a template/example for each rule type av
 
 It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
 
-> IMPORTANT: Because alertmanager don't have any alertmanager.yml file on 
-default it will stop running immendiantely. This does not influence GrafHana itselfe as 
-long as you do not need any alerting.
-
 
 
 #### Using external logs with GrafHANA
@@ -211,7 +211,8 @@ Please see new repository called: [Grafhista](https://github.com/schlosstom/Graf
 
 # Changelogs
 
-* [....]
+* 2023-08-15 - Move GrafHana to GitHub under the GPL License
+* 2023-08-11 - add alertmanager template file.
 * 2023-08-10 - Ingegrate the blackbox exporter.
 * 2023-08-10 - Loki alerts are now possible. 
-* 2023-08-11 - add alertmanager template file.
+* [....]

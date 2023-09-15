@@ -55,7 +55,6 @@ services:
 
 
   alertmanager:
-    profiles: ["dev"] # only runs with dev profile 
     image: prom/alertmanager
     container_name: alertmanager
     command:
@@ -101,8 +100,9 @@ services:
         promtail-linux-amd64 -config.file=/etc/promtail.yml &  
         node_exporter &
         blackbox_exporter --config.file=/etc/blackbox.yml &
-        "$HANA" &
+        $HANA &
         sleep infinity 
-         
+        # $HANA is:
+        # cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
 
 
