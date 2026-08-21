@@ -105,9 +105,6 @@ services:
         blackbox_exporter --config.file=/etc/blackbox.yml &
         $HANA &
         sleep infinity 
-        # $HANA is (.env file):
-        # cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
-
 
 
 # Old Command - Starting Promtail and Node Exporter. If you like to revert it please don't forget to 
