@@ -2,4 +2,3 @@ hana/DATA_UNITS
 restart-ext.sh
 .vscode
 presentation
-conf/alertmanager.yml
