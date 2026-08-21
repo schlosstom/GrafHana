@@ -1,0 +1,31 @@
+prometheus.exporter.unix "localhost" {
+
+}
+
+prometheus.scrape "unix" {
+    scrape_interval = "10s"
+    targets    = prometheus.exporter.unix.localhost.targets
+    forward_to = [ prometheus.relabel.to_be_compatible.receiver, ]
+}
+
+prometheus.relabel "to_be_compatible" {
+    forward_to = [ prometheus.remote_write.to_prometheus.receiver, ]
+
+    rule {
+        source_labels  = ["exporter"]
+        target_label   = "exporter"
+        replacement    = "alloy"
+    }
+    rule {
+        source_labels  = ["instance"]
+        target_label   = "instance"
+        replacement    = constants.hostname
+    }
+}
+
+prometheus.remote_write "to_prometheus" {
+    endpoint { url = "http://prometheus:9090/api/v1/write" }
+}
+
+
+

@@ -69,6 +69,7 @@ services:
     networks:
       - grafana
 
+
   hana:
     build: .
     image: hana:latest
@@ -78,31 +79,47 @@ services:
     ports:
       - 9115:9115
       - 9100:9100
-      - 9680:9680 
+      - 9680:9680
+      - 12345:12345 
     networks:
       - grafana
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
+#     - ./hana/usr-sap:/usr/sap
+      - ./alloy:/etc/alloy
       - ./hana/sap_host_exporter:/tmp/sap_host_exporter  
       - ./conf/promtail.yml:/etc/promtail.yml
-      - ./conf/blackbox.yml:/etc/blackbox.yml  
+      - ./conf/blackbox.yml:/etc/blackbox.yml
       - /var/run/docker.sock:/var/run/docker.sock  
       - /var/log/:/logs  
     deploy:
       resources:
         limits:
-          cpus: '2.5'
-          memory: 14336M
+          cpus: '4'
+          memory: 20480M
     command:
       - /bin/bash
       - -c
       - |
-        promtail-linux-amd64 -config.file=/etc/promtail.yml &  
-        node_exporter &
+        alloy run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/var/lib/alloy/data /etc/alloy/ &
         blackbox_exporter --config.file=/etc/blackbox.yml &
         $HANA &
         sleep infinity 
-        # $HANA is:
+        # $HANA is (.env file):
         # cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
 
 
+
+# Old Command - Starting Promtail and Node Exporter. If you like to revert it please don't forget to 
+# uncomment the promtail and node exporter part in the Dockerfile.
+#    command:
+#      - /bin/bash
+#      - -c
+#      - |
+#        promtail-linux-amd64 -config.file=/etc/promtail.yml &  
+#        node_exporter &
+#        blackbox_exporter --config.file=/etc/blackbox.yml &
+#        $HANA &
+#        sleep infinity 
+#        # $HANA is:
+#        # cd /src && cat templateFile.xml | ./hdblcm --action=install --ignore=check_min_mem -b --configfile=templateFile --read_password_from_stdin=xml 
