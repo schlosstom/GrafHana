@@ -86,7 +86,7 @@ services:
     volumes:
       - ./hana/DATA_UNITS/HDB_SERVER_LINUX_X86_64:/src
 #     - ./hana/usr-sap:/usr/sap
-      - ./alloy:/etc/alloy
+      - ./conf/alloy:/etc/alloy
       - ./hana/sap_host_exporter:/tmp/sap_host_exporter  
       - ./conf/promtail.yml:/etc/promtail.yml
       - ./conf/blackbox.yml:/etc/blackbox.yml
