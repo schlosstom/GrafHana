@@ -36,4 +36,10 @@ cat templateFile.xml | ./hdblcm --action=install -b --configfile=templateFile --
 
 ```
 
+## Usefull command for Grafana Alloy
+
+```
+# Reloading the config files
+curl -X POST http://localhost:12345/-/reload
+```
 

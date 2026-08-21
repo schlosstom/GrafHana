@@ -8,8 +8,8 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 # Why GrafHana:
 
   * Easy to deploy within 15 min.
-  * A Laptop with >= 16 GB of RAM is enough.
-  * CPUs are limited to 2.5 to not decrease the overall performance of the system to much. 
+  * A Laptop with >= 24 GB of RAM is enough.
+  * CPUs are limited to 4 to not decrease the overall performance of the system to much. 
   * All Grafana components are already pre-configured and can be used out of the box.
   * The HANA installation of GrafHana is using template files for the installation. No interaction during the installation is needed at all.  
   * Beside docker, no other special packages are needed on the system.
@@ -22,29 +22,29 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 # Containers
 
   * hana01 
-      * hana 2.0 (HANA installation source is needed - see below)
-      * promtail
-      * node-exporter
-      * blackbox-exporter
-      * grafana loki
+      * HANA 2.0 (HANA installation source is needed - see below)
+      * Blackbox-exporter
+      * Grafana Alloy
 
   * prometheus
-      * grafana prometheus
+      * Grafana Prometheus
    
   * loki
-      * grafana loki 
+      * Grafana Loki 
 
   * grafana
-      * grafana dashboard
+      * Grafana Dashboard
 
   * alertmanager
-      * alertmanager for e.g. email notify 
+      * Alertmanager for e.g. email notify 
 
 
 # Project structure (shortened)
 
 ```
 ├── conf
+│   ├── alloy
+│   │   ├── config.alloy
 │   ├── grafana.ini
 │   ├── loki
 │   │   ├── loki.yaml
@@ -56,7 +56,6 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 │   ├── prometheus
 │   │   ├── prometheus-rules.yml
 │   │   └── prometheus.yml
-│   └── promtail.yml
 ├── docker-compose.yaml
 ├── Dockerfile
 ├── examples
@@ -145,7 +144,9 @@ Default password for HANA is **Suse1234**
 # Details
 
 #### Log Aggregation
-GrafHana is currently collecting the following files whith Promtail:
+GrafHana is currently collecting the following files whith Grafana Alloy:
+
+TODO:
 
  *  backup logs
  *  indexserver traces
@@ -154,7 +155,7 @@ GrafHana is currently collecting the following files whith Promtail:
  *  /var/log/messages from the docker host
 
 #### Monitoring
-On deploying GrafHana, Prometheus and its node-exporter is running out of the box. There is also a Node Exporter Dashboard available.
+On deploying GrafHana, Prometheus and Grafana Alloy Unix exporter is running out of the box. There is also a  Dashboard available.
 
 #### Alerting
 Prometheus and Loki Alerts vial Alertmanager are possible. (see [Using Alerts](#using-alerts))
@@ -210,7 +211,8 @@ Please see new repository called: [Grafhista](https://github.com/schlosstom/Graf
 
 
 # Changelogs
-
+* 2026-08-21 - Implement Alloy (remove promtail, node-exporter)
+* 2026-08-21 - Update container to 15 SP7 and successfully tested with HANA 2.0 SPS 8 (rev. 83)
 * 2023-08-15 - Move GrafHana to GitHub under the GPL License
 * 2023-08-11 - add alertmanager template file.
 * 2023-08-10 - Ingegrate the blackbox exporter.
