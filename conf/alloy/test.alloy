@@ -2,10 +2,12 @@
 # vim: set syntax=hcl :
 */
 
+
+// Matches only the main nameserver trace file 
 local.file_match "nameserver_files" {
   path_targets = [
     {
-      __path__ = "/usr/sap/HA0/HDB00/hana01/trace/nameserver_hana01.30001.000.trc",
+      __path__ = "/usr/sap/**/trace/nameserver_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
       job      = "nameserver-unit",
       host     = "hana01",
     },
@@ -17,28 +19,38 @@ loki.source.file "nameserver_logs" {
   forward_to = [loki.process.nameserver_pipeline.receiver]
 }
 
+
+
 loki.process "nameserver_pipeline" {
   forward_to = [loki.write.grafana_loki.receiver]
 
-  // 1. Alle wichtigen Felder per Regex gruppieren und extrahieren
   stage.regex {
-    // Teilt die Zeile in: context (z.B. [1001]{-1}[-1/-1]), timestamp, level und Unit
-    expression = "^(?P<context>\\S+)\\s+(?P<timestamp>\\d{4}-\\d{2}-\\d{2}\\s\\d{2}:\\d{2}:\\d{2}\\.\\d+)\\s+(?P<level>[iwdef])\\s+(?P<Unit>\\S+)\\s+.*$"
+    expression = "^(?s)\\S+\\s+(?P<Time>\\S+\\s+\\S+) (?P<Loglevel>\\S+) (?P<Unit>\\S+)\\s(?P<Content>.*)$"
   }
 
-  // 2. Den extrahierten Zeitstempel als offizielles Log-Datum in Loki überschreiben
-  stage.timestamp {
-    source   = "timestamp"
-    format   = "2006-01-02 15:04:05.999999" // WICHTIG: Das ist das fixe Golang-Referenzdatum, nicht das aktuelle Datum!
-    location = "Europe/Berlin"              // Stellt sicher, dass die Zeitzone korrekt verarbeitet wird
+
+  stage.template {
+    source   = "Loglevel"
+    template = `{{ if eq .Value "i" }}INFO{{ else if eq .Value "w" }}WARN{{ else if eq .Value "e" }}ERROR{{ else if eq .Value "d" }}DEBUG{{ else if eq .Value "f" }}FATAL{{ else }}{{ .Value }}{{ end }}`
   }
 
-  // 3. Extrahierte Variablen als durchsuchbare Labels für Grafana verfügbar machen
+//  stage.timestamp {
+//    source   = "Time"
+//    format   = "2006-01-02 15:04:05.999999"
+//    location = "Europe/Berlin"
+//  }
+
+  // 2. Extrahierte Werte als Labels zuweisen
   stage.labels {
     values = {
-      Unit  = "",
-      level = "",
+      Loglevel = "",
+      Unit = "",
     }
+  }
+
+  // 3. Nur den Inhalt ab Log-Level (ohne Datum & Klammern) ausgeben
+  stage.output {
+    source = "Content"
   }
 }
 
@@ -47,3 +59,6 @@ loki.write "grafana_loki" {
     url = "http://loki:3100/loki/api/v1/push"
   }
 }
+
+
+
