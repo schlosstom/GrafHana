@@ -24,8 +24,10 @@ loki.source.file "nameserver_logs" {
 loki.process "nameserver_pipeline" {
   forward_to = [loki.write.grafana_loki.receiver]
 
+
   stage.regex {
-    expression = "^(?s)\\S+\\s+(?P<Time>\\S+\\s+\\S+) (?P<Loglevel>\\S+) (?P<Unit>\\S+)\\s(?P<Content>.*)$"
+    // Example: "[13836]{101078}[18/-1] 2026-08-26 13:55:44.875271 w Savepoint        SavepointImpl.cpp(03420) : NOTE: BACKUP DATA needed to ensure recoverability of the database"
+    expression = `^\S+\s+(?P<Time>\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\.\d+)\s+(?P<Loglevel>\S+)\s+(?P<Unit>\S+)\s+(?P<Content>.*)$`
   }
 
 
@@ -34,13 +36,20 @@ loki.process "nameserver_pipeline" {
     template = `{{ if eq .Value "i" }}INFO{{ else if eq .Value "w" }}WARN{{ else if eq .Value "e" }}ERROR{{ else if eq .Value "d" }}DEBUG{{ else if eq .Value "f" }}FATAL{{ else }}{{ .Value }}{{ end }}`
   }
 
-//  stage.timestamp {
-//    source   = "Time"
-//    format   = "2006-01-02 15:04:05.999999"
-//    location = "Europe/Berlin"
-//  }
 
-  // 2. Extrahierte Werte als Labels zuweisen
+  stage.timestamp {
+    source   = "Time"
+    format   = "2006-01-02 15:04:05.999999"
+    location = "UTC"
+    fallback_formats = [
+      "2006-01-02 15:04:05.000000",
+      "2006-01-02 15:04:05.999",
+      "2006-01-02 15:04:05.000",
+      "2006-01-02 15:04:05",
+    ]
+  }
+
+
   stage.labels {
     values = {
       Loglevel = "",
@@ -48,11 +57,12 @@ loki.process "nameserver_pipeline" {
     }
   }
 
-  // 3. Nur den Inhalt ab Log-Level (ohne Datum & Klammern) ausgeben
+
   stage.output {
     source = "Content"
   }
 }
+
 
 loki.write "grafana_loki" {
   endpoint {
