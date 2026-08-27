@@ -120,6 +120,9 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
   * Grafana Dashboard: 
     http://localhost:3000
 
+  * Grafana Alloy:
+    http://localhost:12345  
+
   * Grafana Prometheus: 
     http://localhost:9090
 
@@ -145,20 +148,28 @@ Default password for HANA is **Suse1234**
 #### Log Aggregation
 GrafHana is currently collecting the following files whith Grafana Alloy:
 
+* indexserver_hana01.30003.000.trc
+* nameserver_hana01.30001.000.trc
+* xsengine_hana01.30007.000.trc
+* webdispatcher_hana01.30006.000.trc
+* preprocessor_hana01.30002.000.trc
+* daemon_hana01.30000.000.trc
+
 TODO:
+ 
+*  /var/log/messages from the docker host
 
- *  backup logs
- *  indexserver traces
- *  nameserver traces
- *  system_availability traces
- *  /var/log/messages from the docker host
+#### System Metric
 
-#### Monitoring
-On deploying GrafHana, Prometheus and Grafana Alloy Unix exporter is running out of the box. There is also a  Dashboard available.
+* Grafana Alloy Unix exporter 
+* Blackbox exporter
+
 
 #### Alerting
-Prometheus and Loki Alerts vial Alertmanager are possible. (see [Using Alerts](#using-alerts))
+Alertmanager is running our of the box. (see [Using Alerts](#using-alerts))
 
+* Test Metric Rule: Wrong MTU on hana01
+* Test Log Rule: Failed_user_found (currently not workig because of missing logs)
 
 # Usefull Tips
 
@@ -201,12 +212,6 @@ use Prometheus and Loki rules. there is a template/example for each rule type av
 
 It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
 
-
-
-#### Using external logs with GrafHANA
-
-This feature has been moved to a separate project.   
-Please see new repository called: [Grafhista](https://github.com/schlosstom/GrafHista).
 
 
 # Changelogs
