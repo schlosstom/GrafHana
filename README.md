@@ -1,8 +1,8 @@
 '´'![GrafHana logo](examples/logo01.png)
 
-GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA database. It can also be used for getting familar with Grafana, Prometheus, Loki and Prometheus Alertmanager. And last but not least for getting first experiances on HANA.  
+GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA database. It can be used for getting familar with Grafana, , Alloy, Prometheus, Loki and Prometheus Alertmanager. And of course for getting first experiances on HANA.  
 
-Onced prepared it also can be used for demos running on any Laptop with at least 16 GB of memory.
+Onced prepared it also can be used for demos running on any Laptop with at least 24 GB of memory.
 
 
 # Why GrafHana:
@@ -84,7 +84,7 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
 
 # Preparation
 
-  **To run all the container you need at least 16 GB RAM and about 50 GB of diskspace.**
+  **To run all the container you need at least 24 GB RAM and about 50 GB of diskspace.**
 
   1. Clone the repository: ```git clone https://gitlab.suse.de/tschloss/grafhana.git```
 
@@ -107,7 +107,6 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
            ./hdblcm --dump_configfile_template=templateFile --action install
 
 
-  5. Edit and rename the file **alertmanager-template.yml** to you needs.
 
 
 # Deployment
