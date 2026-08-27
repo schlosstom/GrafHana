@@ -23,9 +23,6 @@ prometheus.relabel "to_be_compatible" {
     }
 }
 
-prometheus.remote_write "to_prometheus" {
-    endpoint { url = "http://prometheus:9090/api/v1/write" }
-}
 
 
 

@@ -1,0 +1,106 @@
+/*
+# vim: set syntax=hcl :
+*/
+
+
+// We will not use all traces (like *.trc) because of the different log formats
+local.file_match "trace_files" {
+  path_targets = [
+    {
+      __path__ = "/usr/sap/**/trace/*/indexserver_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "indexserver",
+    },
+    {
+      __path__ = "/usr/sap/**/trace/nameserver_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "nameserver",
+    },
+    {
+      __path__ = "/usr/sap/**/trace/*/xsengine_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "xsengine",
+    },
+    {
+      __path__ = "/usr/sap/**/trace/webdispatcher_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "webdispatcher",
+    },
+    {
+      __path__ = "/usr/sap/**/trace/preprocessor_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "preprocessor",
+    },
+    {
+      __path__ = "/usr/sap/**/trace/daemon_*.[1-9][0-9][0-9][0-9][0-9].000.trc",
+      process      = "daemon",
+    },
+
+  ]
+}
+
+// Capture all source files defined above
+loki.source.file "trace_logs" {
+  targets    = local.file_match.trace_files.targets
+  forward_to = [loki.process.trace_pipeline.receiver]
+}
+
+// Transforming the logs and extracting labels 
+loki.process "trace_pipeline" {
+  forward_to = [loki.write.grafana_loki.receiver]
+
+
+  // General labels for all logfiles
+  stage.static_labels {
+    values = {
+      host = "hana01",
+    }
+  }
+
+  // Multiline Stage: Combine all lines until a new header appears 
+  stage.multiline {
+    firstline = `^\[\d+\]\{\S+\}\[\S+\]\s+\d{4}-\d{2}-\d{2}`
+  }
+
+  // Regex: Extract different labels like LogLevel, Units, etc.
+  stage.regex {
+    expression = `(?s)^\S+\s+(?P<Time>\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\.\d+)\s+(?P<Loglevel>\S+)\s+(?P<Unit>\S+)\s+(?P<Content>.*)$`
+  }
+
+  // Transform single Loglevel character into LogLevel word (e.g. i == INFO)
+  stage.template {
+    source   = "Loglevel"
+    template = `
+      {{- if eq .Value "i" }}INFO
+      {{- else if eq .Value "w" }}WARN
+      {{- else if eq .Value "e" }}ERROR
+      {{- else if eq .Value "d" }}DEBUG
+      {{- else if eq .Value "f" }}FATAL
+      {{- else if .Value }}{{ .Value }}
+      {{- else }}UNKNOWN
+      {{- end -}}
+    `
+  }
+
+  // Timestamp to UTC
+  stage.timestamp {
+    source   = "Time"
+    format   = "2006-01-02 15:04:05.999999"
+    location = "UTC"
+    fallback_formats = [
+      "2006-01-02 15:04:05.000000",
+      "2006-01-02 15:04:05.999",
+      "2006-01-02 15:04:05.000",
+      "2006-01-02 15:04:05",
+    ]
+  }
+
+  // 5. Extracted values into label (see: stage.regex)
+  stage.labels {
+    values = {
+      Loglevel = "",
+      Unit     = "",
+    }
+  }
+
+  // 6. Output of content only (all other information is in the labels)
+  stage.output {
+    source = "Content"
+  }
+}
+

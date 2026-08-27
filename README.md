@@ -211,6 +211,7 @@ Please see new repository called: [Grafhista](https://github.com/schlosstom/Graf
 
 
 # Changelogs
+* 2026-08-27 - Add alloy config to capture hana trace files
 * 2026-08-21 - Implement Alloy (remove promtail, node-exporter)
 * 2026-08-21 - Update container to 15 SP7 and successfully tested with HANA 2.0 SPS 8 (rev. 83)
 * 2023-08-15 - Move GrafHana to GitHub under the GPL License

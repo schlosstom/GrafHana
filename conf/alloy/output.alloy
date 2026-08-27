@@ -1,0 +1,14 @@
+
+prometheus.remote_write "to_prometheus" {
+    endpoint { url = "http://prometheus:9090/api/v1/write" }
+}
+
+
+loki.write "grafana_loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+
+

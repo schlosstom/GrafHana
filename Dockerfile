@@ -15,7 +15,7 @@ RUN zypper --non-interactive in libatomic1 \
                                 vim \
                                 iproute2 \
                                 netcat \
-				procps
+				                procps
 
 # Install Grafana Alloy
 RUN rpm --import https://rpm.grafana.com/gpg.key && \
