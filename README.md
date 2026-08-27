@@ -44,7 +44,9 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 ```
 ├── conf
 │   ├── alloy
-│   │   ├── config.alloy
+│   │   ├── hana_traces.alloy
+│   │   ├── unix.alloy
+│   │   ├── output.alloy
 │   ├── grafana.ini
 │   ├── loki
 │   │   ├── loki.yaml
