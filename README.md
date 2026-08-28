@@ -45,6 +45,7 @@ Onced prepared it also can be used for demos running on any Laptop with at least
 ├── conf
 │   ├── alloy
 │   │   ├── hana_traces.alloy
+│   │   ├── logs.alloy
 │   │   ├── unix.alloy
 │   │   ├── output.alloy
 │   ├── grafana.ini
@@ -156,10 +157,7 @@ GrafHana is currently collecting the following files whith Grafana Alloy:
 * webdispatcher_hana01.30006.000.trc
 * preprocessor_hana01.30002.000.trc
 * daemon_hana01.30000.000.trc
-
-TODO:
- 
-*  /var/log/messages from the docker host
+* /var/log/messages from the docker host
 
 #### System Metric
 
@@ -217,6 +215,7 @@ It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
 
 
 # Changelogs
+* 2026-08-28 - Add /var/log/messages from docker hosts
 * 2026-08-27 - Add alloy config to capture hana trace files
 * 2026-08-21 - Implement Alloy (remove promtail, node-exporter)
 * 2026-08-21 - Update container to 15 SP7 and successfully tested with HANA 2.0 SPS 8 (rev. 83)
