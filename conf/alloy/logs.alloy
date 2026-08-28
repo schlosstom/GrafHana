@@ -1,0 +1,33 @@
+/*
+# vim: set syntax=hcl :
+*/
+
+
+local.file_match "logfiles" {
+    path_targets = [
+        { "__path__" = "/logs/messages" },
+    ]
+}
+
+
+loki.source.file "all_files" {
+    targets    = local.file_match.logfiles.targets
+    forward_to    = [loki.relabel.logfile.receiver]
+}
+
+
+loki.relabel "logfile" {
+  forward_to = [loki.write.grafana_loki.receiver]
+  rule {
+    source_labels  = ["instance"]
+    target_label   = "instance"
+    replacement    = constants.hostname
+  }
+  rule {
+    target_label = "log_type"
+    replacement  = "files"
+
+  }
+}
+
+
