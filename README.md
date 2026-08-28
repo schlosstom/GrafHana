@@ -1,6 +1,6 @@
 ![GrafHana logo](examples/logo01.png)
 
-GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA database. It can be used for getting familar with Grafana, , Alloy, Prometheus, Loki and Prometheus Alertmanager. And of course for getting first experiances on HANA.  
+GrafHana (Grafana and HANA on docker) is a collection of docker containers for developing queries and metrics related to a HANA database. It can be used for getting familar with Grafana, Alloy, Prometheus, Loki and Prometheus Alertmanager. And of course for getting first experiances on HANA.  
 
 Onced prepared it also can be used for demos running on any Laptop with at least 24 GB of memory.
 
@@ -16,7 +16,8 @@ Onced prepared it also can be used for demos running on any Laptop with at least
   * Persistent volumes are used to not lose any data. (Grafana components only) 
 
 
-**Please note that HANA running inside the container was never created and tested for productive use at all.** These container has only a extreamly minimum of packages to get the HANA started. It also limits CPU usage and memory to a absolute minimum. 
+**Please note that HANA running inside the container was never created and tested for productive use at all.** 
+These container has only a extreamly minimum of packages to get the HANA started. It also limits CPU usage and memory to a absolute minimum. 
 
 
 # Containers
