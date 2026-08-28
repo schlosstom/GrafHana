@@ -12,22 +12,45 @@ local.file_match "logfiles" {
 
 loki.source.file "all_files" {
     targets    = local.file_match.logfiles.targets
-    forward_to    = [loki.relabel.logfile.receiver]
+    forward_to    = [loki.process.log_pipeline.receiver]
 }
 
 
-loki.relabel "logfile" {
+// Transforming the logs and extracting labels
+loki.process "log_pipeline" {
   forward_to = [loki.write.grafana_loki.receiver]
-  rule {
-    source_labels  = ["instance"]
-    target_label   = "instance"
-    replacement    = constants.hostname
-  }
-  rule {
-    target_label = "log_type"
-    replacement  = "files"
 
+
+  // Regex: Extract different labels like LogLevel, Units, etc.
+  stage.regex {
+    expression = `^(?P<Time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+[+-]\d{2}:\d{2})\s+(?P<Host>\S+)\s+(?P<Unit>\S+):\s+(?P<Content>.*)$`
+  }
+
+  // Timestamp to UTC
+  stage.timestamp {
+    source   = "Time"
+    format   = "2006-01-02 15:04:05.999999"
+    location = "UTC"
+    fallback_formats = [
+      "2006-01-02 15:04:05.000000",
+      "2006-01-02 15:04:05.999",
+      "2006-01-02 15:04:05.000",
+      "2006-01-02 15:04:05",
+    ]
+  }
+
+
+  // 5. Extracted values into label (see: stage.regex)
+  stage.labels {
+    values = {
+      Host = "",
+      Unit = "",
+    }
+  }
+
+  // 6. Output of content only (all other information is in the labels)
+  stage.output {
+    source = "Content"
   }
 }
-
-
+  
