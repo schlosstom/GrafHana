@@ -21,9 +21,9 @@ RUN zypper --non-interactive in libatomic1 \
                                 screen
 
 # Install env and tools
-RUN cat << EOF > /root/.bashrc \
-alias la="ls -al" \
-PATH=$PATH:/usr/sap/HA0/HDB00/exe \
+RUN cat << EOF > /root/.bashrc 
+alias la="ls -al" 
+PATH=$PATH:/usr/sap/HA0/HDB00/exe 
 EOF
 
 
