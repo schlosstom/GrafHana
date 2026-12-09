@@ -17,7 +17,8 @@ RUN zypper --non-interactive in libatomic1 \
                                 netcat \
 				                procps \
                                 python311 \
-                                git-core
+                                git-core \
+                                screen
 
 # Install env and tools
 RUN cat << EOF > /root/.bashrc \
