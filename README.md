@@ -116,7 +116,7 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
 # Deployment
 
   Run:  
-  **docker-compose --compatibility up -d**
+  **docker compose --compatibility up -d**
  
 
 # Usage
@@ -140,7 +140,7 @@ The SAP HANA installation files (DATA_UNITS/HDB_SERVER_LINUX_X86_64) are not inc
     ```docker logs -f hana01```
 
   * Stop the whole stack   
-	  ```docker-compose --compatibility down```   
+	  ```docker compose --compatibility down```   
     The grafana config (including Dashboards, grafana.ini, etc) are persistent after stopping.   
     **Any  HANA DB changes will get lost.**
   
@@ -177,16 +177,16 @@ Alertmanager is running our of the box. (see [Using Alerts](#using-alerts))
 #### Run GrafHana with an already installed HANA
 On default, if you run GrafHana the HANA DB will always installed from scratch. Installing takes about 15 min. It is however possible to take a "screenshot" from the current running container with the command ```docker commit```. This will create a image copy of the current state of the hana container. 
 
-The following steps are needed to get it permanent running with docker-compose:
+The following steps are needed to get it permanent running with docker compose:
 
-1. Run the first time ```docker-compose --compatibility up -d``` like describe above.  
+1. Run the first time ```docker compose --compatibility up -d``` like describe above.  
 2. Wait until HANA is complete install.  
 3. Run the command: ```docker commit hana01 hana2``` to get a new docker image.  
-4. Stop the containers with ```docker-compose --compatibility down```  
+4. Stop the containers with ```docker compose --compatibility down```  
 5. Change the following lines in **docker-compose.yaml**:  
 			1. ```image: hana:latest``` to ```image: hana2:latest```  
 			2. ```cd /src && cat templateFile.xml | ./hdblcm --action=inst....``` to ```su - ha0adm HDB start```
-6. Run ```docker-compose --compatibility up -d```
+6. Run ```docker compose --compatibility up -d```
 				
 **Note** Please keep in mind that the HANA licence might expire after some weeks. 
 
@@ -194,7 +194,7 @@ The following steps are needed to get it permanent running with docker-compose:
 It is sometimes usefull to not start/install the HANA DB but instead starting only all the Grafana tools. I use this often if I for example only want to troubleshoot my promtail or loki configuration. The latest version of the docker-compose.yaml file has the whole HANA Install line outsoureced to the env variable ```$HANA```. 
 There is now a new enviroment file named ".env-noHANA" which can be used with the following command:
 
-``` docker-compose --compatibility --env-file .env-noHANA up -d ```
+``` docker compose --compatibility --env-file .env-noHANA up -d ```
 
 Because these new file has ```HANA=""``` in it the HANA DB will not started.
 
@@ -216,9 +216,10 @@ It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
 
 
 # Changelogs
+# 2026-12-09 - Add .bashrc and git-core, screen, python311 to Dockerfile 
 * 2026-08-28 - Add /var/log/messages from docker hosts
-* 2026-08-27 - Add alloy config to capture hana trace files
-* 2026-08-21 - Implement Alloy (remove promtail, node-exporter)
+* 2026-08-27 - Add Grafana Alloy config to capture hana trace files
+* 2026-08-21 - Implement Grafana Alloy (remove promtail, node-exporter)
 * 2026-08-21 - Update container to 15 SP7 and successfully tested with HANA 2.0 SPS 8 (rev. 83)
 * 2023-08-15 - Move GrafHana to GitHub under the GPL License
 * 2023-08-11 - add alertmanager template file.
