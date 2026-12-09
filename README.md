@@ -216,7 +216,7 @@ It can be changed to you needs and has to be renamed to ```alertmanager.yml```.
 
 
 # Changelogs
-# 2026-12-09 - Add .bashrc and git-core, screen, python311 to Dockerfile 
+* 2026-12-09 - Add .bashrc and git-core, screen, python311 to Dockerfile 
 * 2026-08-28 - Add /var/log/messages from docker hosts
 * 2026-08-27 - Add Grafana Alloy config to capture hana trace files
 * 2026-08-21 - Implement Grafana Alloy (remove promtail, node-exporter)
