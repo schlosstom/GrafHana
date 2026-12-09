@@ -15,7 +15,16 @@ RUN zypper --non-interactive in libatomic1 \
                                 vim \
                                 iproute2 \
                                 netcat \
-				                procps
+				                procps \
+                                python311 \
+                                git-core
+
+# Install env and tools
+RUN cat << EOF > /root/.bashrc \
+alias la="ls -al" \
+PATH=$PATH:/usr/sap/HA0/HDB00/exe \
+EOF
+
 
 # Install Grafana Alloy
 RUN rpm --import https://rpm.grafana.com/gpg.key && \
